@@ -14,9 +14,15 @@ source. Local launch, relocated services and archive-integrity checks passed.
 The current development source also includes SDK/actor compatibility fixes added
 after that staged candidate; it is not a claim that build 23 contains those fixes.
 
-The [Build 25 follow-up](#build-25-packaging-follow-up) records the current
-candidate's wired iPhone measurements and clean-macOS installation and update
-checks. The attended control matrix and Finder first-open remain open.
+Build 28 follow-up (2026-11-29). Apple notarized the Developer ID-signed app
+and DMG. Both stapled tickets and Gatekeeper assessments pass. The DMG mounts
+with an Applications shortcut and contains the exact app from the notarized
+ZIP. The ZIP and exact Sparkle update passed 26 native checks across fresh
+Apple Silicon hosts running macOS 15.8.2 and 26.7.2. The corresponding-source
+archive includes 112 exact Python source distributions with zero gaps.
+The candidate remains a draft while Finder first-open and the remaining
+physical-device checks are pending. Earlier device measurements are in the
+[Build 25 follow-up](#build-25-packaging-follow-up).
 
 See [0.2.0 behavior and limits](RELEASE_NOTES_0.2.0.md),
 [build instructions](SOURCE_BUILD.md), [tool contracts](TOOL_CONTRACTS.md) and
