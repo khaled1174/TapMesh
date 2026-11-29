@@ -48,9 +48,22 @@ signed drag-to-Applications image from the exact bundle:
 The DMG packager verifies the source and copied app signatures in a local cache, preserves the input
 bundle, adds an Applications shortcut and installation instructions, signs the
 image and verifies its integrity. It refuses to overwrite an existing output.
-Submit the DMG itself for notarization and staple the accepted ticket before
-publication. Packaging alone does not satisfy the device or clean-Mac release
-gates. [Release status](RELEASE_STATUS.md)
+
+Submit the signed DMG using your Apple Notary Keychain profile. After Apple
+returns `Accepted`, staple the ticket and verify the disk image with Gatekeeper.
+
+```sh
+dmg=dist/TapMesh-0.2.0-build25-macos-arm64.dmg
+notary_profile='<Apple Notary Keychain profile name>'
+xcrun notarytool submit "$dmg" --keychain-profile "$notary_profile" --wait
+xcrun stapler staple "$dmg" &&
+  xcrun stapler validate "$dmg" &&
+  spctl --assess --type open --context context:primary-signature --verbose=2 "$dmg" &&
+  shasum -a 256 "$dmg"
+```
+
+Use the SHA-256 of the stapled file in the release manifest and checksums.
+Track device and clean-Mac verification in the [release status](RELEASE_STATUS.md).
 
 Attach the notarized DMG to each GitHub release for manual installation.
 Attach the Sparkle-signed ZIP referenced by the appcast for in-app updates.
